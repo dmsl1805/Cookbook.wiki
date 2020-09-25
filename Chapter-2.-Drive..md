@@ -1,4 +1,4 @@
-I use “drivers” to define and manipulate state. It can be a shared app component state or a simple view state. Equivalent to ViewModel in well known mvvm.
+I use “drivers” to define and manipulate state. It can be a shared app component state or a simple view state. Equivalent to ViewModel in well known MVVM.
 
 ```swift
 import RxSwift
