@@ -1,1 +1,1 @@
-A series of tips how we write code, define components and work with dependencies.
+### A series of tips how we write code, define components and work with dependencies.
