@@ -3,7 +3,6 @@ I use “drivers” to define and manipulate state. It can be a shared app compo
 ```swift
 import RxSwift
 import RxCocoa
-import RxSwiftExt
 
 protocol SearchDriving {
     var isSwitchHidden: Driver<Bool> { get }
