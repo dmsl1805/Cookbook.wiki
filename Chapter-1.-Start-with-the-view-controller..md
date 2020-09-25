@@ -18,4 +18,4 @@ protocol DisposeContainer {
 ```
 > There will be no code added inside this view controller, not even in extension, I promise😉
 
-Interesting how? Continue reading.
+Interesting how? [Continue reading.](https://github.com/dmsl1805/Cookbook/wiki/Chapter-2.-Drive.)
