@@ -21,4 +21,5 @@ final class SearchDriver: SearchDriving {
     // ...
 }
 ```
+Full implementation can be found [here.](https://github.com/dmsl1805/ios-architecture/blob/dsml/tmdb-rx-driver/tmdb-rx-driver/Scenes/Search/SearchDriver.swift)
 [Next](https://github.com/dmsl1805/Cookbook/wiki/Chapter-3.-Binder.) I will show how to bind our ViewController with the Driver.
