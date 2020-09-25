@@ -1,7 +1,9 @@
 ```swift
 import UIKit
+import RxSwift
 
 final class SearchViewController: DisposeContainer {
+    let bag = DisposeBag()
     @IBOutlet private(set) var searchTextField: UITextField!
     @IBOutlet private(set) var segmentedControl: UISegmentedControl!
     @IBOutlet private(set) var tableView: UITableView!
