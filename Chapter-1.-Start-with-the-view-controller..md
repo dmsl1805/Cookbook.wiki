@@ -2,11 +2,12 @@
 import UIKit
 import RxSwift
 
-final class SearchViewController: UIViewController, DisposeContainer {
+final class MovieDetailViewController: UIViewController, DisposeContainer {
     let bag = DisposeBag()
-    @IBOutlet private(set) var searchTextField: UITextField!
-    @IBOutlet private(set) var segmentedControl: UISegmentedControl!
-    @IBOutlet private(set) var tableView: UITableView!
+    @IBOutlet private(set) var headerView: MovieDetailHeaderView!
+    @IBOutlet private(set) var tipsView: MovieDetailTipsView!
+    @IBOutlet private(set) var posterImageView: GradientImageView!
+    @IBOutlet private(set) var backButton: UIButton!
 }
 ```
 
