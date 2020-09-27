@@ -50,3 +50,7 @@ extension MovieDetailViewController: StaticFactory {
 }
 ```
 Notice that there is no initialisation code inside of the components. 
+
+Also all of the components are clued to ViewController's `bag`, so they will be deinitialized with it.
+
+Did you notice navigationBinder? [Here is how navigation works.](https://github.com/dmsl1805/Cookbook/wiki/Chapter-6.-Navigation.)
