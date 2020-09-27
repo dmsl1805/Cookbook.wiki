@@ -4,22 +4,38 @@ I use [“drivers”](https://github.com/ReactiveX/RxSwift/blob/main/Documentati
 import RxSwift
 import RxCocoa
 
-protocol SearchDriving {
-    var isSwitchHidden: Driver<Bool> { get }
-    var isLoading: Driver<Bool> { get }
-    var results: Driver<[SearchResultItem]> { get }
-    var didSelect: Driver<SearchResultItem> { get }
+protocol MovieDetailDriving {
+    var data: Driver<MovieDetailData> { get }
+    var didClose: Driver<Void> { get }
     
-    func search(_ query: String)
-    func selectCategory(_ category: SearchResultItemType)
-    func select(_ model: SearchResultItem)
+    func close()
 }
 ```
 ```swift
-final class SearchDriver: SearchDriving {
-    // ...
+final class MovieDetailDriver: MovieDetailDriving {
+    private let closeRelay = PublishRelay<Void>()
+    
+    private let id: Int
+    private let api: TMDBApiProvider
+    
+    var data: Driver<MovieDetailData> {
+        api.fetchMovieDetails(forMovieId: id)
+            .unwrap()
+            .compactMap(MovieDetailData.init)
+            .asDriver()
+    }
+    
+    var didClose: Driver<Void> { closeRelay.asDriver() }
+    
+    init(id: Int, api: TMDBApiProvider) {
+        self.id = id
+        self.api = api
+    }
+    
+    func close() {
+        closeRelay.accept(())
+    }
 }
 ```
-Full implementation can be found [here.](https://github.com/dmsl1805/ios-architecture/blob/dsml/tmdb-rx-driver/tmdb-rx-driver/Scenes/Search/SearchDriver.swift)
 
 [Next](https://github.com/dmsl1805/Cookbook/wiki/Chapter-3.-Binder.) I will show how to bind our ViewController with the Driver.
