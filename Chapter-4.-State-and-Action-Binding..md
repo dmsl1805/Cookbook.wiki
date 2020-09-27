@@ -68,3 +68,5 @@ final class MovieDetailActionBinder: ViewControllerBinder {
     }
 }
 ```
+
+Got code, but not the working app. [Let’s fix it next.](https://github.com/dmsl1805/Cookbook/wiki/Chapter-5.-Dependency-Injection.)
