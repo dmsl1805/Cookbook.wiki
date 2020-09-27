@@ -1,5 +1,7 @@
 We can separate logic even more.
 
+`MovieDetailStateBinder` is now responsible only for binding state changes from Driver to View
+
 ```swift
 import Foundation
 import Nuke
@@ -41,6 +43,7 @@ final class MovieDetailStateBinder: ViewControllerBinder {
     }
 }
 ```
+and `MovieDetailActionBinder` binds actions from View to Driver
 ```swift
 import Foundation
 
