@@ -77,4 +77,4 @@ Here is what this binder does:
 2. Bind state changes from Driver to View
 3. Bind actions from View to Driver
 
-Want even more separation of UI logic? Look further.
+Want even more separation of UI logic? [Look further.](https://github.com/dmsl1805/Cookbook/wiki/Chapter-4.-State-and-Action-Binding.)
