@@ -1,9 +1,28 @@
-I use [“drivers”](https://github.com/ReactiveX/RxSwift/blob/main/Documentation/Traits.md#driver) to define and manipulate state. It can be a shared app component state or a simple view state. Equivalent to ViewModel in well known MVVM.
+### State.
+Let's begin with the `State`. It can be a shared app component state or a simple view state. 
 
+I will not explain why state management is important to write better organised code. Here I will focus on how I usually use it. 
+
+It is not possible to achieve perfect characteristics all of the [times](https://developer.apple.com/documentation/foundation/notificationcenter) due [to](https://developer.apple.com/documentation/coredata/nsmanagedobject) [legacy](https://developer.apple.com/documentation/swift/cocoa_design_patterns/using_key-value_observing_in_swift) Apple [patters](https://www.hackingwithswift.com/example-code/language/what-is-a-delegate-in-ios), but I hope that things will change over time [with](https://developer.apple.com/documentation/foundation/timer/timerpublisher) the [help](https://developer.apple.com/documentation/foundation/urlsession/processing_url_session_data_task_results_with_combine) of [`Combine`](https://developer.apple.com/documentation/foundation/notificationcenter/publisher). 
+
+Rules for "perfect" `State`. :
+* It is Observable. Every other component knows about `State` changes and can react immediately - perform actions or [side effects](https://www.pointfree.co/episodes/ep2-side-effects)
+* It is immutable for the outside world. This means that other parts can only read it, observe and react, not to [change directly](https://www.pointfree.co/episodes/ep68-composable-state-management-reducers).
+
+Here is simple possible definition of `State`
 ```swift
 import RxSwift
 import RxCocoa
 
+protocol MovieDetailState {
+    var data: Driver<MovieDetailData> { get }
+    var close: Signal<Void> { get }
+}
+```
+Where `data` is used to display some cells and `close` as navigation trigger.
+
+### Action
+```swift
 protocol MovieDetailDriving {
     var data: Driver<MovieDetailData> { get }
     var didClose: Driver<Void> { get }
