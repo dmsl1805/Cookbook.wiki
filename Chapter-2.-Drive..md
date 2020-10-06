@@ -1,4 +1,4 @@
-### State.
+## State.
 Let's begin with the `State`. It can be a shared app component state or a simple view state. 
 
 I will not explain why state management is important to write better organised code. Here I will focus on how I usually use it. 
@@ -21,7 +21,15 @@ protocol MovieDetailState {
 ```
 Where `data` is used to display some cells and `close` as navigation trigger.
 
-### Action
+## Action
+`State` must be changed only through `Action`s. It is simply just has to pass information and trigger state change. 
+
+Primitive action may be like this one:
+```swift
+protocol MovieDetailAction {
+    func close()
+}
+```
 ```swift
 protocol MovieDetailDriving {
     var data: Driver<MovieDetailData> { get }
