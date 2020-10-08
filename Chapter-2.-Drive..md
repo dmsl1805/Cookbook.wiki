@@ -30,6 +30,9 @@ protocol MovieDetailAction {
     func close()
 }
 ```
+## Driver. 
+Driver holds `State` and mutates it in response to `Action`.
+
 ```swift
 protocol MovieDetailDriving {
     var data: Driver<MovieDetailData> { get }
