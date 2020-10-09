@@ -34,12 +34,7 @@ protocol MovieDetailAction {
 Driver holds `State` and mutates it in response to `Action`. The same as `ViewModel` in MVVM.
 
 ```swift
-protocol MovieDetailDriving {
-    var data: Driver<MovieDetailData> { get }
-    var didClose: Driver<Void> { get }
-    
-    func close()
-}
+typealias MovieDetailDriving = MovieDetailState & MovieDetailAction
 ```
 ```swift
 final class MovieDetailDriver: MovieDetailDriving {
