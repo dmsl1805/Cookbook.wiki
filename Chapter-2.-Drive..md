@@ -31,7 +31,7 @@ protocol MovieDetailAction {
 }
 ```
 ## Driver. 
-Driver holds `State` and mutates it in response to `Action`.
+Driver holds `State` and mutates it in response to `Action`. The same as `ViewModel` in MVVM.
 
 ```swift
 protocol MovieDetailDriving {
