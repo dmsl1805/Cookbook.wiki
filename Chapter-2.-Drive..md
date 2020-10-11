@@ -92,6 +92,86 @@ Now `Driver` has the following responsibilities:
 • Perform changes to internal state and store it.
 • Track events to analytics
 
+## Binder
 Even though all dependencies are used as protocols. `Driver` can have less responsibility. I will show you how to separate it with `Binder`.
 
+First lets add one more action.
+```swift
+protocol BookDetailAction {
+...
+    func update(data: BookDetailData)
+...
+}
+```
+```swift
+final class BookDetailDriver: BookDetailDriving {
+...
+    func update(data: BookDetailData) {
+        dataRelay.accept(data)
+    }
+...
+}
+```
+
+Now we can move away network related logic from `Driver`.
+```swift
+final class BookAPIBinder: Disposable {
+    private unowned let driver: BookDetailDriving
+    private let api: ApiProvider
+    private let id: Int
+
+    init(driver: BookDetailDriving, id: Int, api: ApiProvider) {
+        self.driver = driver
+        self.id = id
+        self.api = api
+        
+        bind()
+    }
+    
+    private func bind() {
+        // 1. Fetch initial
+        let initialData = api.fetchBookDetails(forBookId: id)
+            .unwrap()
+            .compactMap(BookDetailData.init)
+        
+        // 2. Update and persist cloud state
+        let updatedData = driver.data.asObservable()
+            .skip(1)
+            .flatMapLatest(api.updateBookDetails)
+        
+        driver.bag.insert(
+            initialData.bind(onNext: driver.update),
+            updatedData.subscribe()
+        )
+    }
+}
+```
+This way `BookAPIBinder` is responsible for work with the API and updating data.
+We can use the same pattern and create `Binder` for Analytics things.
+```swift
+final class BookAnalyticsBinder: Disposable {
+    private unowned let driver: BookDetailDriving
+    private let analytics: Analytics
+    private let id: Int
+
+    init(driver: BookDetailDriving, id: Int, analytics: Analytics) {
+        self.driver = driver
+        self.id = id
+        self.analytics = analytics
+        
+        bind()
+    }
+    
+    private func bind() {
+        // 1. Track event
+        let event = driver.data
+            .distinctUntilChanged(\.like)
+            .map { Event.likeUpdate($0.like, id: $0.id) }
+        
+        driver.bag.insert(
+            event.bind(onNext: analytics.track)
+        )
+    }
+}
+```
 [Next](https://github.com/dmsl1805/Cookbook/wiki/Chapter-3.-Binder.) I will show how to bind our ViewController with the Driver.
