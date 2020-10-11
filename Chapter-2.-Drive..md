@@ -210,4 +210,4 @@ final class BookDetailDriver: BookDetailDriving {
 ```
 It is not clear how these objects will work together. Where will they be stored? I will show this and more in the [Dependency Injection Chapter](https://github.com/dmsl1805/Cookbook/wiki/Chapter-5.-Dependency-Injection.).
 
-[Next](https://github.com/dmsl1805/Cookbook/wiki/Chapter-3.-Binder.) I will show how to bind our ViewController with the Driver.
+[Next](https://github.com/dmsl1805/Cookbook/wiki/Chapter-3.-Binder.) I will show how to use `Binder` with our ViewController and the Driver.
