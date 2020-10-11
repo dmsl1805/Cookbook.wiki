@@ -2,7 +2,7 @@
 import UIKit
 import RxSwift
 
-final class MovieDetailViewController: UIViewController, DisposeContainer {
+final class BookDetailViewController: UIViewController, DisposeContainer {
     let bag = DisposeBag()
     @IBOutlet private(set) var headerView: MovieDetailHeaderView!
     @IBOutlet private(set) var tipsView: MovieDetailTipsView!
