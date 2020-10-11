@@ -65,13 +65,19 @@ final class BookDetailDriver: BookDetailDriving {
     }
     
     func toggleLikeState() {
-// Mutate and save `State`
+        // 1. Mutate
         guard let value = dataRelay.value?.toggleLike() else { return }
         dataRelay.accept(value)
+        // 2. Persist
+        api.updateBookDetails(value)
+            .subscribe()
+            .disposed(by: bag)
+        // 3. Track
         analytics.track(.likeUpdate(value.like, id: value.id))
     }
     
     private func bind() {
+        // 4. Fetch initial data
         api.fetchBookDetails(forBookId: id)
             .unwrap()
             .compactMap(BookDetailData.init)
