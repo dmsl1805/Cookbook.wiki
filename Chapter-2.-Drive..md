@@ -35,7 +35,7 @@ protocol BookDetailAction {
 Driver holds `State` and mutates it in response to `Action`. The same as `ViewModel` in MVVM.
 
 ```swift
-typealias BookDetailDriving = BookDetailState & BookDetailAction
+typealias BookDetailDriving = BookDetailState & BookDetailAction & DisposeContainer
 ```
 ```swift
 final class BookDetailDriver: BookDetailDriving {
