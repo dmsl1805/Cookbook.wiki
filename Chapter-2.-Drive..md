@@ -28,6 +28,7 @@ Primitive action may be like this one:
 ```swift
 protocol BookDetailAction {
     func close()
+    func toggleLikeState()
 }
 ```
 ## Driver
@@ -38,27 +39,44 @@ typealias BookDetailDriving = BookDetailState & BookDetailAction
 ```
 ```swift
 final class BookDetailDriver: BookDetailDriving {
+    let bag = DisposeBag()
     private let closeRelay = PublishRelay<Void>()
+    private let dataRelay = BehaviorRelay<BookDetailData?>(value: nil)
     
     private let id: Int
     private let api: ApiProvider
+    private let analytics: Analytics
     
-    var data: Driver<BookDetailData> {
-        api.fetchBookDetails(forBookId: id)
-            .unwrap()
-            .compactMap(BookDetailData.init)
-            .asDriver()
-    }
+    var data: Driver<BookDetailData> { dataRelay.unwrap().asDriver() }
     
-    var didClose: Driver<Void> { closeRelay.asDriver() }
+    var closeSignal: Signal<Void> { closeRelay.asSignal() }
     
-    init(id: Int, api: ApiProvider) {
+    init(id: Int,
+         api: ApiProvider,
+         analytics: Analytics) {
         self.id = id
         self.api = api
+        self.analytics = analytics
+        bind()
     }
     
     func close() {
         closeRelay.accept(())
+    }
+    
+    func toggleLikeState() {
+// Mutate and save `State`
+        guard let value = dataRelay.value?.toggleLike() else { return }
+        dataRelay.accept(value)
+        analytics.track(.likeUpdate(value.like, id: value.id))
+    }
+    
+    private func bind() {
+        api.fetchBookDetails(forBookId: id)
+            .unwrap()
+            .compactMap(BookDetailData.init)
+            .bind(onNext: dataRelay.accept)
+            .disposed(by: bag)
     }
 }
 ```
