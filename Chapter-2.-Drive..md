@@ -87,4 +87,11 @@ final class BookDetailDriver: BookDetailDriving {
 }
 ```
 
+Now `Driver` has the following responsibilities:
+• Fetch initial data from cloud (4) and update it when needed (2).
+• Perform changes to internal state and store it.
+• Track events to analytics
+
+Even though all dependencies are used as protocols. `Driver` can have less responsibility. I will show you how to separate it with `Binder`.
+
 [Next](https://github.com/dmsl1805/Cookbook/wiki/Chapter-3.-Binder.) I will show how to bind our ViewController with the Driver.
