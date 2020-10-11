@@ -1,4 +1,4 @@
-## State.
+## State
 Let's begin with the `State`. It can be a shared app component state or a simple view state. 
 
 I will not explain why state management is important to write better organised code. Here I will focus on how I usually use it. 
@@ -30,7 +30,7 @@ protocol MovieDetailAction {
     func close()
 }
 ```
-## Driver. 
+## Driver
 Driver holds `State` and mutates it in response to `Action`. The same as `ViewModel` in MVVM.
 
 ```swift
