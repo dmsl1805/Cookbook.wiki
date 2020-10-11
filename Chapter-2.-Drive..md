@@ -14,8 +14,8 @@ Here is simple possible definition of `State`
 import RxSwift
 import RxCocoa
 
-protocol MovieDetailState {
-    var data: Driver<MovieDetailData> { get }
+protocol BookDetailState {
+    var data: Driver<BookDetailData> { get }
     var close: Signal<Void> { get }
 }
 ```
@@ -26,7 +26,7 @@ Where `data` is used to display some cells and `close` as navigation trigger.
 
 Primitive action may be like this one:
 ```swift
-protocol MovieDetailAction {
+protocol BookDetailAction {
     func close()
 }
 ```
@@ -34,25 +34,25 @@ protocol MovieDetailAction {
 Driver holds `State` and mutates it in response to `Action`. The same as `ViewModel` in MVVM.
 
 ```swift
-typealias MovieDetailDriving = MovieDetailState & MovieDetailAction
+typealias BookDetailDriving = BookDetailState & BookDetailAction
 ```
 ```swift
-final class MovieDetailDriver: MovieDetailDriving {
+final class BookDetailDriver: BookDetailDriving {
     private let closeRelay = PublishRelay<Void>()
     
     private let id: Int
-    private let api: TMDBApiProvider
+    private let api: ApiProvider
     
-    var data: Driver<MovieDetailData> {
-        api.fetchMovieDetails(forMovieId: id)
+    var data: Driver<BookDetailData> {
+        api.fetchBookDetails(forBookId: id)
             .unwrap()
-            .compactMap(MovieDetailData.init)
+            .compactMap(BookDetailData.init)
             .asDriver()
     }
     
     var didClose: Driver<Void> { closeRelay.asDriver() }
     
-    init(id: Int, api: TMDBApiProvider) {
+    init(id: Int, api: ApiProvider) {
         self.id = id
         self.api = api
     }
