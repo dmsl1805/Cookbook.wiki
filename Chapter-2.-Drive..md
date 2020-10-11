@@ -35,7 +35,7 @@ protocol BookDetailAction {
 Driver holds `State` and mutates it in response to `Action`. The same as `ViewModel` in MVVM.
 
 ```swift
-typealias BookDetailDriving = BookDetailState & BookDetailAction & DisposeContainer
+protocol BookDetailDriving: class, BookDetailState, BookDetailAction, DisposeContainer { }
 ```
 ```swift
 final class BookDetailDriver: BookDetailDriving {
@@ -64,10 +64,14 @@ final class BookDetailDriver: BookDetailDriving {
         closeRelay.accept(())
     }
     
+    func update(data: BookDetailData) {
+        dataRelay.accept(data)
+    }
+    
     func toggleLikeState() {
         // 1. Mutate
         guard let value = dataRelay.value?.toggleLike() else { return }
-        dataRelay.accept(value)
+        update(data: value)
         // 2. Persist
         api.updateBookDetails(value)
             .subscribe()
@@ -128,9 +132,11 @@ final class BookAPIBinder: Disposable {
         bind()
     }
     
+    func dispose() { }
+    
     private func bind() {
         // 1. Fetch initial
-        let initialData = api.fetchBookDetails(forBookId: id)
+        let initialData = api.fetchMovieDetails(forMovieId: id)
             .unwrap()
             .compactMap(BookDetailData.init)
         
@@ -162,6 +168,8 @@ final class BookAnalyticsBinder: Disposable {
         bind()
     }
     
+    func dispose() { }
+    
     private func bind() {
         // 1. Track event
         let event = driver.data
@@ -169,9 +177,36 @@ final class BookAnalyticsBinder: Disposable {
             .map { Event.likeUpdate($0.like, id: $0.id) }
         
         driver.bag.insert(
-            event.bind(onNext: analytics.track)
+            event.drive(onNext: analytics.track)
         )
     }
 }
 ```
+Now we can remove code from `Driver` and it will do only `State` changes and be a container for `State`.
+```swift
+final class BookDetailDriver: BookDetailDriving {
+    let bag = DisposeBag()
+    private let closeRelay = PublishRelay<Void>()
+    private let dataRelay = BehaviorRelay<BookDetailData?>(value: nil)
+        
+    var data: Driver<BookDetailData> { dataRelay.unwrap().asDriver() }
+    
+    var closeSignal: Signal<Void> { closeRelay.asSignal() }
+    
+    func close() {
+        closeRelay.accept(())
+    }
+    
+    func update(data: BookDetailData) {
+        dataRelay.accept(data)
+    }
+    
+    func toggleLikeState() {
+        // 1. Mutate
+        guard let value = dataRelay.value?.toggleLike() else { return }
+        update(data: value)
+    }
+}
+```
+It is not clear how these objects will work together. Where will they be stored? I will show this and more in the [Dependency Injection Chapter](https://github.com/dmsl1805/Cookbook/wiki/Chapter-5.-Dependency-Injection.).
 [Next](https://github.com/dmsl1805/Cookbook/wiki/Chapter-3.-Binder.) I will show how to bind our ViewController with the Driver.
